@@ -3,7 +3,7 @@
 ## Description
 This project is a web-based cybersecurity risk analysis tool developed to simulate how financial institutions identify, assess, and manage cyber risks.
 
-The tool aligns with the NIST Risk Management Framework (RMF) and allows users to evaluate risks based on impact and likelihood, calculate risk scores, and apply mitigation controls.
+The tool aligns with the NIST Risk Management Framework and allows users to evaluate risks based on impact and likelihood, calculate risk scores, and apply mitigation controls.
 
 ## Cybersecurity Relevance
 Risk analysis is a fundamental part of cybersecurity governance. This tool demonstrates how organisations assess threats, determine risk levels, and implement controls to reduce exposure.
