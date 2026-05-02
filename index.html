@@ -4,40 +4,214 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <title>SecureBank Risk Analysis Tool</title>
+
   <style>
-    :root{--green:#dff6dd;--yellow:#fff4d6;--red:#ffd6d6;--muted:#6b7280}
-    body{font-family:Inter,Segoe UI,Roboto,Arial,sans-serif;margin:0;background:#f7fafc;color:#111}
-    .container{max-width:980px;margin:28px auto;padding:18px;background:#fff;border-radius:10px;box-shadow:0 6px 20px rgba(15,23,42,0.06)}
-    h1{font-size:20px;margin:0 0 8px}
-    p.lead{margin:0 0 12px;color:var(--muted)}
-    .grid{display:grid;grid-template-columns:1fr 320px;gap:16px}
-    .card{padding:12px;border-radius:8px;background:#fbfdff;border:1px solid #eef2f7}
-    label{display:block;font-size:13px;margin-top:6px;color:#374151}
-    input[type=text],select,textarea{width:100%;padding:8px;border-radius:6px;border:1px solid #e6eef6;font-size:14px}
-    button{padding:8px 12px;border-radius:8px;border:0;background:#0f172a;color:#fff;cursor:pointer}
-    table{width:100%;border-collapse:collapse;margin-top:12px}
-    th,td{padding:8px;border-bottom:1px solid #eef2f7;text-align:left;font-size:13px}
-    th{background:#fafafa}
-    .small{font-size:12px;color:var(--muted)}
-    .controls{display:flex;gap:8px;flex-wrap:wrap}
-    .color-green{background:var(--green)}
-    .color-yellow{background:var(--yellow)}
-    .color-red{background:var(--red)}
-    .muted{color:var(--muted)}
-    .top-row{display:flex;gap:8px;align-items:center;justify-content:space-between}
-    .actions{display:flex;gap:8px}
-    .note{font-size:12px;color:var(--muted);margin-top:6px}
-    .full{grid-column:1/-1}
-    .footer{font-size:12px;color:var(--muted);margin-top:12px}
+    :root {
+      --green: #dcfce7;
+      --yellow: #fef9c3;
+      --red: #fee2e2;
+      --muted: #6b7280;
+      --dark: #0f172a;
+      --blue: #2563eb;
+    }
+
+    body {
+      font-family: Inter, Segoe UI, Roboto, Arial, sans-serif;
+      margin: 0;
+      background: #f7fafc;
+      color: #111;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 28px auto;
+      padding: 18px;
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 6px 20px rgba(15,23,42,0.08);
+    }
+
+    .dashboard-header {
+      background: var(--dark);
+      color: white;
+      padding: 16px;
+      border-radius: 10px;
+      margin-bottom: 16px;
+    }
+
+    .dashboard-header h2 {
+      margin: 0;
+      font-size: 24px;
+    }
+
+    .dashboard-header p {
+      margin: 6px 0 0;
+      font-size: 14px;
+      color: #cbd5e1;
+    }
+
+    .top-row {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+
+    h1 {
+      font-size: 20px;
+      margin: 0 0 8px;
+    }
+
+    p.lead {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    button {
+      padding: 10px 14px;
+      border-radius: 8px;
+      border: 0;
+      background: var(--blue);
+      color: #fff;
+      cursor: pointer;
+      font-weight: 500;
+      transition: 0.2s;
+    }
+
+    button:hover {
+      background: #1d4ed8;
+      transform: scale(1.02);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 320px;
+      gap: 16px;
+    }
+
+    .card {
+      padding: 14px;
+      border-radius: 10px;
+      background: #fbfdff;
+      border: 1px solid #eef2f7;
+    }
+
+    .card h3 {
+      margin-top: 0;
+    }
+
+    label {
+      display: block;
+      font-size: 13px;
+      margin-top: 8px;
+      color: #374151;
+    }
+
+    input[type=text],
+    select,
+    textarea {
+      width: 100%;
+      padding: 8px;
+      border-radius: 6px;
+      border: 1px solid #e6eef6;
+      font-size: 14px;
+      box-sizing: border-box;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 12px;
+    }
+
+    th, td {
+      padding: 8px;
+      border-bottom: 1px solid #eef2f7;
+      text-align: left;
+      font-size: 13px;
+    }
+
+    th {
+      background: #f8fafc;
+    }
+
+    .small {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .color-green {
+      background: var(--green);
+      font-weight: bold;
+    }
+
+    .color-yellow {
+      background: var(--yellow);
+      font-weight: bold;
+    }
+
+    .color-red {
+      background: var(--red);
+      font-weight: bold;
+    }
+
+    .full {
+      grid-column: 1 / -1;
+      overflow-x: auto;
+    }
+
+    .footer {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 16px;
+      text-align: center;
+    }
+
+    .status-box {
+      background: #f8fafc;
+      padding: 10px;
+      border-radius: 8px;
+      border: 1px solid #e5e7eb;
+      margin-top: 10px;
+    }
+
+    @media (max-width: 800px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+
+      .top-row {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
   </style>
 </head>
+
 <body>
   <div class="container">
+
+    <div class="dashboard-header">
+      <h2>SecureBank Risk Analysis Dashboard</h2>
+      <p>Information Security Risk Assessment Tool aligned with NIST RMF principles</p>
+    </div>
+
     <div class="top-row">
       <div>
         <h1>SecureBank Risk Analysis Tool</h1>
-        <p class="lead">Browser-based app (no server). Enter threats, assign Likelihood & Impact (1-5), calculate Total & Residual Risk, and export results.</p>
+        <p class="lead">
+          Browser-based app. Enter threats, assign Likelihood and Impact, calculate Total Risk and Residual Risk, and export results.
+        </p>
       </div>
+
       <div class="actions">
         <button id="btnAddExample">Load Example Data</button>
         <button id="btnExport">Export CSV</button>
@@ -46,16 +220,20 @@
     </div>
 
     <div class="grid">
+
       <div class="card">
-        <h3>New / Edit Risk</h3>
+        <h3>Risk Entry</h3>
+
         <label>Risk ID
           <input id="riskId" type="text" placeholder="R4 (optional)" />
         </label>
+
         <label>Threat / Description
-          <textarea id="threat" rows="2" placeholder="Describe the threat (e.g. Phishing attack)"></textarea>
+          <textarea id="threat" rows="2" placeholder="Describe the threat e.g. Phishing attack"></textarea>
         </label>
-        <div style="display:flex;gap:8px">
-          <div style="flex:1">
+
+        <div style="display:flex; gap:8px;">
+          <div style="flex:1;">
             <label>Impact (1-5)
               <select id="impact">
                 <option value="1">1 - Negligible</option>
@@ -66,7 +244,8 @@
               </select>
             </label>
           </div>
-          <div style="flex:1">
+
+          <div style="flex:1;">
             <label>Likelihood (1-5)
               <select id="likelihood">
                 <option value="1">1 - Rare</option>
@@ -79,34 +258,77 @@
           </div>
         </div>
 
+        <div style="display:flex; gap:8px;">
+          <div style="flex:1;">
+            <label>Residual Impact (1-5)
+              <select id="residualImpact">
+                <option value="">Select</option>
+                <option value="1">1 - Negligible</option>
+                <option value="2">2 - Minor</option>
+                <option value="3">3 - Moderate</option>
+                <option value="4">4 - Major</option>
+                <option value="5">5 - Catastrophic</option>
+              </select>
+            </label>
+          </div>
+
+          <div style="flex:1;">
+            <label>Residual Likelihood (1-5)
+              <select id="residualLikelihood">
+                <option value="">Select</option>
+                <option value="1">1 - Rare</option>
+                <option value="2">2 - Unlikely</option>
+                <option value="3">3 - Possible</option>
+                <option value="4">4 - Likely</option>
+                <option value="5">5 - Almost Certain</option>
+              </select>
+            </label>
+          </div>
+        </div>
+
         <label>Countermeasures / Controls
           <textarea id="controls" rows="2" placeholder="e.g. MFA, Email filtering, Backups"></textarea>
         </label>
 
-        <div style="display:flex;gap:8px;margin-top:8px">
+        <div style="display:flex; gap:8px; margin-top:10px;">
           <button id="btnAdd">Add Risk</button>
-          <button id="btnUpdate" style="display:none;background:#0369a1">Update Selected</button>
-          <button id="btnCancel" style="display:none;background:#64748b">Cancel</button>
+          <button id="btnUpdate" style="display:none; background:#0369a1;">Update Selected</button>
+          <button id="btnCancel" style="display:none; background:#64748b;">Cancel</button>
         </div>
-
-        <div class="note"></div>
       </div>
 
-      <div class="card">
-        <h3>Legend & Scoring</h3>
-        <p class="small">Total Risk = Impact × Likelihood (1–25).<br/>Risk Levels: Low (1–6), Medium (7–14), High (15–25).</p>
-        <h4>Quick Controls Mapping</h4>
-        <ul class="small">
-          <li><strong>IA-2</strong> Multi-factor Authentication</li>
-          <li><strong>AT-2</strong> Security Awareness Training</li>
-          <li><strong>CP-9</strong> Immutable Backups</li>
-          <li><strong>SI-4</strong> Endpoint Detection & Monitoring</li>
-        </ul>
-        <div class="muted">.</div>
+      <div>
+        <div class="card">
+          <h3>Legend and Scoring</h3>
+          <p class="small">
+            Total Risk = Impact × Likelihood<br>
+            Risk Levels:<br>
+            Low: 1–6<br>
+            Medium: 7–14<br>
+            High: 15–25
+          </p>
+
+          <h4>Quick Controls Mapping</h4>
+          <ul class="small">
+            <li><strong>IA-2</strong> Multi-factor Authentication</li>
+            <li><strong>AT-2</strong> Security Awareness Training</li>
+            <li><strong>CP-9</strong> Immutable Backups</li>
+            <li><strong>SI-4</strong> Endpoint Detection & Monitoring</li>
+          </ul>
+        </div>
+
+        <div class="card" style="margin-top:16px;">
+          <h3>System Status</h3>
+          <div class="status-box small">Tool Running</div>
+          <div class="status-box small">Data Stored Locally</div>
+          <div class="status-box small">No Server Required</div>
+          <div class="status-box small">CSV Export Enabled</div>
+        </div>
       </div>
 
       <div class="card full">
         <h3>Risk Register</h3>
+
         <table id="tblRisks">
           <thead>
             <tr>
@@ -121,7 +343,7 @@
               <th>Residual Likelihood</th>
               <th>Residual Risk</th>
               <th>Residual Level</th>
-              <th></th>
+              <th>Actions</th>
             </tr>
           </thead>
           <tbody></tbody>
@@ -130,145 +352,298 @@
 
     </div>
 
-    <div class="footer">Version 1.0 • Developed by Lebohang Motloung • Local data stored with <code>localStorage</code></div>
+    <div class="footer">
+      SecureBank Risk Analysis Tool • Version 1.0 <br>
+      Developed by Lerato Motloung • Cybersecurity Portfolio Project
+    </div>
+
   </div>
 
-<script>
-(function(){
-  // Utilities
-  const qs = s => document.querySelector(s);
-  const getById = id => qs('#'+id);
+  <script>
+    (function () {
+      const qs = s => document.querySelector(s);
+      const getById = id => qs('#' + id);
 
-  // Elements
-  const tblBody = qs('#tblRisks tbody');
-  const btnAdd = qs('#btnAdd');
-  const btnUpdate = qs('#btnUpdate');
-  const btnCancel = qs('#btnCancel');
-  const btnAddExample = qs('#btnAddExample');
-  const btnExport = qs('#btnExport');
-  const btnClear = qs('#btnClear');
+      const tblBody = qs('#tblRisks tbody');
+      const btnAdd = qs('#btnAdd');
+      const btnUpdate = qs('#btnUpdate');
+      const btnCancel = qs('#btnCancel');
+      const btnAddExample = qs('#btnAddExample');
+      const btnExport = qs('#btnExport');
+      const btnClear = qs('#btnClear');
 
-  const inputs = ['riskId','threat','impact','likelihood','controls'];
+      const inputs = [
+        'riskId',
+        'threat',
+        'impact',
+        'likelihood',
+        'residualImpact',
+        'residualLikelihood',
+        'controls'
+      ];
 
-  // State
-  let risks = JSON.parse(localStorage.getItem('securebank_risks') || '[]');
-  let editingIndex = -1;
+      let risks = JSON.parse(localStorage.getItem('securebank_risks') || '[]');
+      let editingIndex = -1;
 
-  function saveState(){ localStorage.setItem('securebank_risks', JSON.stringify(risks)); }
+      function saveState() {
+        localStorage.setItem('securebank_risks', JSON.stringify(risks));
+      }
 
-  function scoreLevel(score){
-    if(score >= 15) return {label:'High', cls:'color-red'};
-    if(score >= 7) return {label:'Medium', cls:'color-yellow'};
-    return {label:'Low', cls:'color-green'};
-  }
+      function scoreLevel(score) {
+        if (score >= 15) return { label: 'High', cls: 'color-red' };
+        if (score >= 7) return { label: 'Medium', cls: 'color-yellow' };
+        return { label: 'Low', cls: 'color-green' };
+      }
 
-  function render(){
-    tblBody.innerHTML = '';
-    risks.forEach((r, idx) => {
-      const tr = document.createElement('tr');
-      // compute totals
-      const total = r.impact * r.likelihood;
-      const residual = (r.residualImpact || 0) * (r.residualLikelihood || 0);
-      const tlevel = scoreLevel(total);
-      const rlevel = scoreLevel(residual);
+      function render() {
+        tblBody.innerHTML = '';
 
-      tr.innerHTML = `
-        <td>${r.riskId || 'R'+(idx+1)}</td>
-        <td>${r.threat}</td>
-        <td>${r.impact}</td>
-        <td>${r.likelihood}</td>
-        <td class="${tlevel.cls}">${total}</td>
-        <td>${tlevel.label}</td>
-        <td>${r.controls || ''}</td>
-        <td>${r.residualImpact || ''}</td>
-        <td>${r.residualLikelihood || ''}</td>
-        <td class="${rlevel.cls}">${residual || ''}</td>
-        <td>${residual ? rlevel.label : ''}</td>
-        <td><button data-idx="${idx}" class="edit">Edit</button> <button data-idx="${idx}" class="del">Delete</button></td>
-      `;
-      tblBody.appendChild(tr);
-    });
+        risks.forEach((r, idx) => {
+          const tr = document.createElement('tr');
 
-    // attach listeners
-    qsAll('.edit').forEach(btn=> btn.addEventListener('click', onEdit));
-    qsAll('.del').forEach(btn=> btn.addEventListener('click', onDelete));
-  }
+          const total = r.impact * r.likelihood;
+          const residual = r.residualImpact && r.residualLikelihood
+            ? r.residualImpact * r.residualLikelihood
+            : '';
 
-  function qsAll(s){ return Array.from(document.querySelectorAll(s)); }
+          const tlevel = scoreLevel(total);
+          const rlevel = residual ? scoreLevel(residual) : { label: '', cls: '' };
 
-  function clearForm(){ inputs.forEach(i=> getById(i).value = ''); getById('impact').value = '3'; getById('likelihood').value='3'; getById('controls').value=''; editingIndex = -1; btnUpdate.style.display='none'; btnCancel.style.display='none'; btnAdd.style.display='inline-block'; }
+          tr.innerHTML = `
+            <td>${r.riskId || 'R' + (idx + 1)}</td>
+            <td>${r.threat}</td>
+            <td>${r.impact}</td>
+            <td>${r.likelihood}</td>
+            <td class="${tlevel.cls}">${total}</td>
+            <td>${tlevel.label}</td>
+            <td>${r.controls || ''}</td>
+            <td>${r.residualImpact || ''}</td>
+            <td>${r.residualLikelihood || ''}</td>
+            <td class="${rlevel.cls}">${residual}</td>
+            <td>${rlevel.label}</td>
+            <td>
+              <button data-idx="${idx}" class="edit">Edit</button>
+              <button data-idx="${idx}" class="del" style="background:#dc2626;">Delete</button>
+            </td>
+          `;
 
-  function onEdit(e){
-    const idx = +e.target.dataset.idx; editingIndex = idx; const r = risks[idx];
-    getById('riskId').value = r.riskId || '';
-    getById('threat').value = r.threat;
-    getById('impact').value = r.impact;
-    getById('likelihood').value = r.likelihood;
-    getById('controls').value = r.controls || '';
-    getById('residualImpact')?.remove?.();
-    btnAdd.style.display='none'; btnUpdate.style.display='inline-block'; btnCancel.style.display='inline-block';
-  }
+          tblBody.appendChild(tr);
+        });
 
-  function onDelete(e){
-    const idx = +e.target.dataset.idx; if(!confirm('Delete this risk?')) return; risks.splice(idx,1); saveState(); render();
-  }
+        document.querySelectorAll('.edit').forEach(btn =>
+          btn.addEventListener('click', onEdit)
+        );
 
-  function addRisk(data){
-    risks.push(data); saveState(); render();
-  }
+        document.querySelectorAll('.del').forEach(btn =>
+          btn.addEventListener('click', onDelete)
+        );
+      }
 
-  // Add example
-  btnAddExample.addEventListener('click', ()=>{
-    risks = [
-      {riskId:'R1', threat:'Phishing leading to credential compromise', impact:4, likelihood:5, controls:'Email filtering, basic training, password policy', residualImpact:4, residualLikelihood:3},
-      {riskId:'R2', threat:'Ransomware affecting core banking servers', impact:5, likelihood:3, controls:'Backups, patching, endpoint AV', residualImpact:3, residualLikelihood:2},
-      {riskId:'R3', threat:'Data leakage from misconfigured cloud storage', impact:4, likelihood:4, controls:'Access controls, limited monitoring', residualImpact:3, residualLikelihood:3}
-    ]; saveState(); render();
-  });
+      function clearForm() {
+        inputs.forEach(i => getById(i).value = '');
 
-  // Export CSV
-  btnExport.addEventListener('click', ()=>{
-    if(!risks.length){ alert('No data to export'); return; }
-    const headers = ['Risk ID','Threat','Impact','Likelihood','Total Risk','Risk Level','Controls','Residual Impact','Residual Likelihood','Residual Risk','Residual Level'];
-    const rows = risks.map(r=>{
-      const total = r.impact * r.likelihood;
-      const residual = (r.residualImpact || '') * (r.residualLikelihood || '');
-      const tlevel = scoreLevel(total).label;
-      const rlevel = residual ? scoreLevel(residual).label : '';
-      return [r.riskId||'', r.threat, r.impact, r.likelihood, total, tlevel, r.controls||'', r.residualImpact||'', r.residualLikelihood||'', residual||'', rlevel||''];
-    });
-    const csv = [headers].concat(rows).map(r=> r.map(c=> '"'+String(c).replace(/"/g,'""')+'"').join(',')).join('\n');
-    const blob = new Blob([csv], {type:'text/csv'});
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a'); a.href = url; a.download = 'SecureBank_RiskRegister.csv'; a.click(); URL.revokeObjectURL(url);
-  });
+        getById('impact').value = '3';
+        getById('likelihood').value = '3';
 
-  // Clear all
-  btnClear.addEventListener('click', ()=>{ if(!confirm('Clear all saved risks?')) return; risks=[]; saveState(); render(); });
+        editingIndex = -1;
+        btnUpdate.style.display = 'none';
+        btnCancel.style.display = 'none';
+        btnAdd.style.display = 'inline-block';
+      }
 
-  // Add/Update buttons
-  btnAdd.addEventListener('click', ()=>{
-    const rId = getById('riskId').value.trim();
-    const threat = getById('threat').value.trim();
-    const impact = parseInt(getById('impact').value,10);
-    const likelihood = parseInt(getById('likelihood').value,10);
-    const controls = getById('controls').value.trim();
-    if(!threat){ alert('Please enter a threat description'); return; }
-    const data = {riskId:rId || undefined, threat, impact, likelihood, controls};
-    addRisk(data); clearForm();
-  });
+      function onEdit(e) {
+        const idx = +e.target.dataset.idx;
+        editingIndex = idx;
+        const r = risks[idx];
 
-  btnUpdate.addEventListener('click', ()=>{
-    if(editingIndex < 0) return; const r = risks[editingIndex];
-    r.riskId = getById('riskId').value.trim(); r.threat = getById('threat').value.trim(); r.impact = parseInt(getById('impact').value,10); r.likelihood = parseInt(getById('likelihood').value,10); r.controls = getById('controls').value.trim();
-    saveState(); render(); clearForm();
-  });
+        getById('riskId').value = r.riskId || '';
+        getById('threat').value = r.threat;
+        getById('impact').value = r.impact;
+        getById('likelihood').value = r.likelihood;
+        getById('residualImpact').value = r.residualImpact || '';
+        getById('residualLikelihood').value = r.residualLikelihood || '';
+        getById('controls').value = r.controls || '';
 
-  btnCancel.addEventListener('click', ()=>{ clearForm(); });
+        btnAdd.style.display = 'none';
+        btnUpdate.style.display = 'inline-block';
+        btnCancel.style.display = 'inline-block';
+      }
 
-  // Initialize
-  render();
-})();
-</script>
+      function onDelete(e) {
+        const idx = +e.target.dataset.idx;
+
+        if (!confirm('Delete this risk?')) return;
+
+        risks.splice(idx, 1);
+        saveState();
+        render();
+      }
+
+      btnAddExample.addEventListener('click', () => {
+        risks = [
+          {
+            riskId: 'R1',
+            threat: 'Phishing leading to credential compromise',
+            impact: 4,
+            likelihood: 5,
+            controls: 'Email filtering, security awareness training, password policy',
+            residualImpact: 4,
+            residualLikelihood: 3
+          },
+          {
+            riskId: 'R2',
+            threat: 'Ransomware affecting core banking servers',
+            impact: 5,
+            likelihood: 3,
+            controls: 'Backups, patching, endpoint protection',
+            residualImpact: 3,
+            residualLikelihood: 2
+          },
+          {
+            riskId: 'R3',
+            threat: 'Data leakage from misconfigured cloud storage',
+            impact: 4,
+            likelihood: 4,
+            controls: 'Access controls, monitoring, cloud configuration reviews',
+            residualImpact: 3,
+            residualLikelihood: 3
+          }
+        ];
+
+        saveState();
+        render();
+      });
+
+      btnExport.addEventListener('click', () => {
+        if (!risks.length) {
+          alert('No data to export');
+          return;
+        }
+
+        const headers = [
+          'Risk ID',
+          'Threat',
+          'Impact',
+          'Likelihood',
+          'Total Risk',
+          'Risk Level',
+          'Controls',
+          'Residual Impact',
+          'Residual Likelihood',
+          'Residual Risk',
+          'Residual Level'
+        ];
+
+        const rows = risks.map(r => {
+          const total = r.impact * r.likelihood;
+          const residual = r.residualImpact && r.residualLikelihood
+            ? r.residualImpact * r.residualLikelihood
+            : '';
+
+          const tlevel = scoreLevel(total).label;
+          const rlevel = residual ? scoreLevel(residual).label : '';
+
+          return [
+            r.riskId || '',
+            r.threat,
+            r.impact,
+            r.likelihood,
+            total,
+            tlevel,
+            r.controls || '',
+            r.residualImpact || '',
+            r.residualLikelihood || '',
+            residual,
+            rlevel
+          ];
+        });
+
+        const csv = [headers]
+          .concat(rows)
+          .map(row => row.map(cell => '"' + String(cell).replace(/"/g, '""') + '"').join(','))
+          .join('\n');
+
+        const blob = new Blob([csv], { type: 'text/csv' });
+        const url = URL.createObjectURL(blob);
+
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'SecureBank_RiskRegister.csv';
+        a.click();
+
+        URL.revokeObjectURL(url);
+      });
+
+      btnClear.addEventListener('click', () => {
+        if (!confirm('Clear all saved risks?')) return;
+
+        risks = [];
+        saveState();
+        render();
+      });
+
+      btnAdd.addEventListener('click', () => {
+        const rId = getById('riskId').value.trim();
+        const threat = getById('threat').value.trim();
+        const impact = parseInt(getById('impact').value, 10);
+        const likelihood = parseInt(getById('likelihood').value, 10);
+        const residualImpact = getById('residualImpact').value
+          ? parseInt(getById('residualImpact').value, 10)
+          : '';
+
+        const residualLikelihood = getById('residualLikelihood').value
+          ? parseInt(getById('residualLikelihood').value, 10)
+          : '';
+
+        const controls = getById('controls').value.trim();
+
+        if (!threat) {
+          alert('Please enter a threat description');
+          return;
+        }
+
+        const data = {
+          riskId: rId || undefined,
+          threat,
+          impact,
+          likelihood,
+          residualImpact,
+          residualLikelihood,
+          controls
+        };
+
+        risks.push(data);
+        saveState();
+        render();
+        clearForm();
+      });
+
+      btnUpdate.addEventListener('click', () => {
+        if (editingIndex < 0) return;
+
+        risks[editingIndex] = {
+          riskId: getById('riskId').value.trim(),
+          threat: getById('threat').value.trim(),
+          impact: parseInt(getById('impact').value, 10),
+          likelihood: parseInt(getById('likelihood').value, 10),
+          residualImpact: getById('residualImpact').value
+            ? parseInt(getById('residualImpact').value, 10)
+            : '',
+          residualLikelihood: getById('residualLikelihood').value
+            ? parseInt(getById('residualLikelihood').value, 10)
+            : '',
+          controls: getById('controls').value.trim()
+        };
+
+        saveState();
+        render();
+        clearForm();
+      });
+
+      btnCancel.addEventListener('click', clearForm);
+
+      render();
+    })();
+  </script>
 </body>
 </html>
